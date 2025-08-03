@@ -110,27 +110,15 @@ export default function Navigation() {
       const isInTrial = differenceInDays <= 30;
       setInTrialPeriod(isInTrial);
       
-      // Basic features are always visible (available after trial ends too)
-      const basicFeatures = ["Dashboard", "Journal", "Healing Rituals", "Membership"];
+      // Always show all navigation items - let ProtectedRoute handle membership redirection
+      const allFeatures = ["Dashboard", "Journal", "AI Coaches", "Chakra Assessment", "Healing Rituals", "Community", "Membership"];
       
-      // Premium features require subscription after trial
-      const premiumFeatures = ["AI Coaches", "Chakra Assessment", "Community"];
-      
-      // Determine which items are visible based on trial/subscription status
-      if (isInTrial || user.isAdmin) {
-        // During trial or for admin users, show all features
-        setVisibleItems([...basicFeatures, ...premiumFeatures]);
-      } else {
-        // After trial ends without premium, only show basic features
-        setVisibleItems(basicFeatures);
-      }
-      
-      // Admin users already covered in the condition above
       if (user.isAdmin) {
         // Include admin dashboard for admin users
-        setVisibleItems([
-          "Dashboard", "Journal", "AI Coaches", "Chakra Assessment", "Healing Rituals", "Community", "Membership", "Admin"
-        ]);
+        setVisibleItems([...allFeatures, "Admin"]);
+      } else {
+        // Show all features for regular users - ProtectedRoute will redirect to membership if needed
+        setVisibleItems(allFeatures);
       }
     }
   }, [user]);
