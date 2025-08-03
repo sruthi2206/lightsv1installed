@@ -5,6 +5,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { AnimatePresence } from "framer-motion";
 import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
 import Home from "@/pages/Home";
 import Dashboard from "@/pages/Dashboard";
 import Onboarding from "@/pages/Onboarding";
@@ -25,6 +26,9 @@ import TooltipDemo from "@/pages/TooltipDemo";
 import AuthPage from "@/pages/auth-page";
 import ResetPasswordPage from "@/pages/reset-password";
 import NotFound from "@/pages/not-found";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfService from "@/pages/TermsOfService";
+import AboutUs from "@/pages/AboutUs";
 import { AuthProvider } from "@/hooks/use-auth";
 import { LanguageProvider } from "@/hooks/use-language";
 import { ProtectedRoute } from "@/lib/protected-route";
@@ -44,6 +48,9 @@ function Router() {
           <Route path="/auth" component={AuthPage} />
           <Route path="/reset-password" component={ResetPasswordPage} />
           <Route path="/tooltip-demo" component={TooltipDemo} />
+          <Route path="/privacy-policy" component={PrivacyPolicy} />
+          <Route path="/terms-of-service" component={TermsOfService} />
+          <Route path="/about-us" component={AboutUs} />
           
           {/* Admin routes */}
           <Route path="/admin" component={AdminLoginPage} />
@@ -70,6 +77,7 @@ function Router() {
           <Route component={NotFound} />
         </Switch>
       </AnimatePresence>
+      {!isHome && !isAdmin && <Footer />}
     </>
   );
 }
