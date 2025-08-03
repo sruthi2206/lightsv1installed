@@ -36,7 +36,6 @@ export function ProtectedRoute({
     if (
       path === "/membership" || // Don't redirect if already on membership page
       path === "/dashboard" ||
-      path === "/healing-rituals" ||
       path === "/journal"
     ) return false;
     
@@ -54,12 +53,14 @@ export function ProtectedRoute({
     const differenceInDays = Math.floor((now.getTime() - createdAt.getTime()) / (1000 * 60 * 60 * 24));
     
     // These premium features require subscription after the 30-day trial:
-    // - AI Chat (AI Coaches / Personal Guru)
-    // - Chakra Assessment
-    // - Community Access (Forums / Groups / Events)
+    // - AI Chat (AI Coaches / Personal Guru) - route: /coach/:type
+    // - Chakra Assessment - route: /chakra-assessment  
+    // - Healing Rituals - route: /healing-rituals
+    // - Community Access (Forums / Groups / Events) - route: /community
     const isPremiumFeature = 
-      path.includes("/ai-coach") || 
+      path.includes("/coach") || 
       path.includes("/chakra-assessment") || 
+      path.includes("/healing-rituals") ||
       path.includes("/community") ||
       path.includes("/events");
     

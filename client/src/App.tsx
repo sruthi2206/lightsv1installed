@@ -44,7 +44,6 @@ function Router() {
           <Route path="/auth" component={AuthPage} />
           <Route path="/reset-password" component={ResetPasswordPage} />
           <Route path="/tooltip-demo" component={TooltipDemo} />
-          <Route path="/chakra-assessment" component={ChakraAssessment} />
           
           {/* Admin routes */}
           <Route path="/admin" component={AdminLoginPage} />
@@ -54,6 +53,7 @@ function Router() {
           <ProtectedRoute path="/dashboard" component={Dashboard} />
           <ProtectedRoute path="/onboarding" component={Onboarding} />
           <ProtectedRoute path="/journal" component={Journal} />
+          <ProtectedRoute path="/chakra-assessment" component={ChakraAssessment} />
           <ProtectedRoute path="/coach/:type" component={Coach} />
           <ProtectedRoute path="/community" component={Community} />
           <ProtectedRoute path="/events" component={EventsPage} />
