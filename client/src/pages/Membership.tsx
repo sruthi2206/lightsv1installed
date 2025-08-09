@@ -324,7 +324,7 @@ const PaymentUnavailableMessage = () => {
           <ul className="space-y-2">
             <li className="flex items-start">
               <Check className="h-5 w-5 text-green-500 mr-2 mt-0.5" />
-              <span>Contact us at <span className="font-medium">support@scattered-lights.com</span> to set up your membership</span>
+              <span>Contact us at <span className="font-medium">admin@scattered-lights.com</span> to set up your membership</span>
             </li>
             <li className="flex items-start">
               <Check className="h-5 w-5 text-green-500 mr-2 mt-0.5" />

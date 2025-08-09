@@ -100,7 +100,7 @@ export default function Dashboard() {
         return [];
       }
     },
-    enabled: !!user && (activeTab === 'rituals' || activeTab === 'overview'),
+    enabled: !!user && activeTab === 'overview',
     staleTime: 10 * 60 * 1000, // Cache for 10 minutes
   });
 
@@ -135,10 +135,10 @@ export default function Dashboard() {
               Overview
             </TabsTrigger>
             <TabsTrigger 
-              value="chakra" 
+              value="assessments" 
               className="rounded-none border-b-2 border-transparent px-6 py-3 text-sm font-medium transition-colors hover:text-neutral-900 data-[state=active]:border-[#483D8B] data-[state=active]:text-[#483D8B] data-[state=active]:shadow-none"
             >
-              Chakra Balance
+              Assessments
             </TabsTrigger>
 
             <TabsTrigger 
@@ -179,10 +179,73 @@ export default function Dashboard() {
                   />
                 </TabsContent>
                 
-                <TabsContent value="chakra" className="mt-0">
-                  {/* Remove any wrapping Card component for ChakraVisualization */}
-                  <div className="bg-white rounded-lg p-6 shadow-sm">
-                    <ChakraVisualization chakraProfile={chakraProfile} />
+                <TabsContent value="assessments" className="mt-0">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {/* Money Archetype Card */}
+                    <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setLocation('/money-archetype-quiz-type2')}>
+                      <CardContent className="p-6">
+                        <div className="flex items-center gap-4 mb-4">
+                          <div className="w-12 h-12 bg-gradient-to-r from-[#483D8B] to-[#4CAF50] rounded-full flex items-center justify-center">
+                            <span className="text-white font-bold text-lg">$</span>
+                          </div>
+                          <div>
+                            <h3 className="font-semibold text-lg">Money Archetype</h3>
+                            <p className="text-sm text-gray-600">Discover your financial personality</p>
+                          </div>
+                        </div>
+                        <p className="text-gray-700 text-sm mb-4">
+                          Understand your relationship with money through our comprehensive 20-question assessment.
+                        </p>
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs text-gray-500">20 Questions • 5-7 minutes</span>
+                          <span className="text-[#483D8B] font-medium text-sm">Take Assessment →</span>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Mindfulness Assessment Card */}
+                    <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setLocation('/mindfulness-quiz')}>
+                      <CardContent className="p-6">
+                        <div className="flex items-center gap-4 mb-4">
+                          <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center">
+                            <span className="text-white font-bold text-lg">🧘</span>
+                          </div>
+                          <div>
+                            <h3 className="font-semibold text-lg">Mindfulness Level</h3>
+                            <p className="text-sm text-gray-600">Assess your present-moment awareness</p>
+                          </div>
+                        </div>
+                        <p className="text-gray-700 text-sm mb-4">
+                          Discover your current mindfulness practice level with personalized growth recommendations.
+                        </p>
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs text-gray-500">15 Questions • 4-6 minutes</span>
+                          <span className="text-green-600 font-medium text-sm">Start Assessment →</span>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Body Type Assessment Card */}
+                    <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setLocation('/ayurvedic-quiz')}>
+                      <CardContent className="p-6">
+                        <div className="flex items-center gap-4 mb-4">
+                          <div className="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center">
+                            <span className="text-white font-bold text-lg">⚖️</span>
+                          </div>
+                          <div>
+                            <h3 className="font-semibold text-lg">Ayurvedic Body Type</h3>
+                            <p className="text-sm text-gray-600">Find your constitutional balance</p>
+                          </div>
+                        </div>
+                        <p className="text-gray-700 text-sm mb-4">
+                          Discover your dosha constitution and receive personalized wellness recommendations.
+                        </p>
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs text-gray-500">25 Questions • 8-10 minutes</span>
+                          <span className="text-orange-600 font-medium text-sm">Begin Assessment →</span>
+                        </div>
+                      </CardContent>
+                    </Card>
                   </div>
                 </TabsContent>
                 
@@ -194,17 +257,7 @@ export default function Dashboard() {
                   </Card>
                 </TabsContent>
                 
-                <TabsContent value="rituals" className="mt-0">
-                  <Card>
-                    <CardContent className="p-6">
-                      <HealingRituals 
-                        recommendations={recommendations} 
-                        chakraProfile={chakraProfile}
-                        userId={user.id}
-                      />
-                    </CardContent>
-                  </Card>
-                </TabsContent>
+
                 
                 <TabsContent value="emotions" className="mt-0">
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
