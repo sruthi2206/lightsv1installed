@@ -111,7 +111,7 @@ export default function Navigation() {
       setInTrialPeriod(isInTrial);
       
       // Always show all navigation items - let ProtectedRoute handle membership redirection
-      const allFeatures = ["Dashboard", "Journal", "AI Coaches", "Chakra Assessment", "Healing Rituals", "Community", "Ayurvedic Quiz", "Membership"];
+      const allFeatures = ["Dashboard", "Journal", "AI Coaches", "Quiz", "Healing Rituals", "Community", "Membership"];
       
       if (user.isAdmin) {
         // Include admin dashboard for admin users
@@ -172,11 +172,7 @@ export default function Navigation() {
         { name: "Integration Coach", path: "/coach/integration" }
       ]
     },
-    {
-      name: "Chakra Assessment",
-      path: "/chakra-assessment",
-      icon: <ShieldCheck className="h-5 w-5" />
-    },
+
     {
       name: "Healing Rituals",
       path: "/healing-rituals",
@@ -188,9 +184,14 @@ export default function Navigation() {
       icon: <Users className="h-5 w-5" />
     },
     {
-      name: "Ayurvedic Quiz",
-      path: "/ayurvedic-quiz",
-      icon: <Sparkles className="h-5 w-5" />
+      name: "Quiz",
+      path: "#",
+      icon: <Sparkles className="h-5 w-5" />,
+      dropdownItems: [
+        { name: "Chakra Assessment", path: "/chakra-assessment" },
+        { name: "Ayurvedic Body Type", path: "/ayurvedic-quiz" },
+        { name: "Money Archetype", path: "/money-archetype-quiz" }
+      ]
     },
     {
       name: "Membership",

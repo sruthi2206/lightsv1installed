@@ -50,6 +50,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/money-archetype-quiz" className="hover:text-white transition-colors">
+                  Money Archetype Quiz
+                </Link>
+              </li>
+              <li>
                 <Link href="/healing-rituals" className="hover:text-white transition-colors">
                   Healing Rituals
                 </Link>

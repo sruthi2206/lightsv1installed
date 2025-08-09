@@ -27,18 +27,19 @@ const questions: Question[] = [
     id: 1,
     question: "How do you usually feel in the morning?",
     answers: [
-      { text: "Light, energetic, but sometimes scattered", dosha: "vata", icon: "🌬" },
-      { text: "Alert, focused, and ready to get things done", dosha: "pitta", icon: "🔥" },
-      { text: "Calm, slow to get going, but steady", dosha: "kapha", icon: "🌊" }
+    
+      { text: "Alert, focused, and ready to get things done", dosha: "pitta", icon: "" },
+      { text: "Light, energetic, but sometimes scattered", dosha: "vata", icon: "" },
+      { text: "Calm, slow to get going, but steady", dosha: "kapha", icon: "" }
     ]
   },
   {
     id: 2,
-    question: "What describes your build best?",
+    question: "How would you describe your natural body frame?",
     answers: [
-      { text: "Lean and thin frame", dosha: "vata", icon: "🌬" },
-      { text: "Medium build, muscular", dosha: "pitta", icon: "🔥" },
-      { text: "Larger frame, gains weight easily", dosha: "kapha", icon: "🌊" }
+      { text: "Lean and thin frame", dosha: "vata", icon: "" },
+      { text: "Medium build, muscular", dosha: "pitta", icon: "" },
+      { text: "Larger frame, gains weight easily", dosha: "kapha", icon: "" }
     ]
   },
   {
@@ -46,8 +47,9 @@ const questions: Question[] = [
     question: "How do you handle stress?",
     answers: [
       { text: "Become anxious, overthink, feel scattered", dosha: "vata", icon: "🌬" },
-      { text: "Get irritable, impatient, want to take action", dosha: "pitta", icon: "🔥" },
-      { text: "Withdraw, become sluggish, avoid confrontation", dosha: "kapha", icon: "🌊" }
+      { text: "Withdraw, become sluggish, avoid confrontation", dosha: "kapha", icon: "" },
+      { text: "Get irritable, impatient, want to take action", dosha: "pitta", icon: "" }
+      
     ]
   },
   {
@@ -55,62 +57,64 @@ const questions: Question[] = [
     question: "What's your appetite like?",
     answers: [
       { text: "Variable - sometimes hungry, sometimes not", dosha: "vata", icon: "🌬" },
-      { text: "Strong and regular - I get hangry if I skip meals", dosha: "pitta", icon: "🔥" },
-      { text: "Steady but can easily skip meals", dosha: "kapha", icon: "🌊" }
+      { text: "Strong and regular - I get hangry if I skip meals", dosha: "pitta", icon: "" },
+      { text: "Steady but can easily skip meals", dosha: "kapha", icon: "" }
     ]
   },
   {
     id: 5,
     question: "How do you learn new things?",
     answers: [
-      { text: "Quickly grasp concepts but may forget details", dosha: "vata", icon: "🌬" },
-      { text: "Learn systematically and retain well", dosha: "pitta", icon: "🔥" },
-      { text: "Learn slowly but remember for a long time", dosha: "kapha", icon: "🌊" }
+      
+      { text: "Learn systematically and retain well", dosha: "pitta", icon: "" },
+      { text: "Quickly grasp concepts but may forget details", dosha: "vata", icon: "" },
+      { text: "Learn slowly but remember for a long time", dosha: "kapha", icon: "" }
     ]
   },
   {
     id: 6,
     question: "What's your sleep pattern?",
     answers: [
-      { text: "Light sleeper, mind races at night", dosha: "vata", icon: "🌬" },
-      { text: "Sound sleeper but need less sleep", dosha: "pitta", icon: "🔥" },
-      { text: "Deep sleeper, love long sleep", dosha: "kapha", icon: "🌊" }
+      { text: "Light sleeper, mind races at night", dosha: "vata", icon: "" },
+      { text: "Sound sleeper but need less sleep", dosha: "pitta", icon: "" },
+      { text: "Deep sleeper, love long sleep", dosha: "kapha", icon: "" }
     ]
   },
   {
     id: 7,
     question: "How do you make decisions?",
     answers: [
-      { text: "Quickly but often change my mind", dosha: "vata", icon: "🌬" },
-      { text: "Decisively after analyzing options", dosha: "pitta", icon: "🔥" },
-      { text: "Slowly and prefer to stick with them", dosha: "kapha", icon: "🌊" }
+      { text: "Quickly but often change my mind", dosha: "vata", icon: "" },
+      { text: "Decisively after analyzing options", dosha: "pitta", icon: "" },
+      { text: "Slowly and prefer to stick with them", dosha: "kapha", icon: "" }
     ]
   },
   {
     id: 8,
     question: "What's your skin like?",
     answers: [
-      { text: "Dry, thin, gets cold easily", dosha: "vata", icon: "🌬" },
-      { text: "Warm, oily, sensitive to heat", dosha: "pitta", icon: "🔥" },
-      { text: "Thick, moist, cool to touch", dosha: "kapha", icon: "🌊" }
+      
+      { text: "Warm, oily, sensitive to heat", dosha: "pitta", icon: "" },
+      { text: "Dry, thin, gets cold easily", dosha: "vata", icon: "" },
+      { text: "Thick, moist, cool to touch", dosha: "kapha", icon: "" }
     ]
   },
   {
     id: 9,
     question: "How do you spend your free time?",
     answers: [
-      { text: "Always moving, trying new activities", dosha: "vata", icon: "🌬" },
-      { text: "Competitive activities, goal-oriented hobbies", dosha: "pitta", icon: "🔥" },
-      { text: "Relaxing activities, spending time with loved ones", dosha: "kapha", icon: "🌊" }
+      { text: "Always moving, trying new activities", dosha: "vata", icon: "" },
+      { text: "Competitive activities, goal-oriented hobbies", dosha: "pitta", icon: "" },
+      { text: "Relaxing activities, spending time with loved ones", dosha: "kapha", icon: "" }
     ]
   },
   {
     id: 10,
     question: "What's your relationship with routine?",
     answers: [
-      { text: "Prefer spontaneity, routines feel restrictive", dosha: "vata", icon: "🌬" },
-      { text: "Like structured routines that support my goals", dosha: "pitta", icon: "🔥" },
-      { text: "Love stable routines, resist change", dosha: "kapha", icon: "🌊" }
+      { text: "Prefer spontaneity, routines feel restrictive", dosha: "vata", icon: "" },
+      { text: "Like structured routines that support my goals", dosha: "pitta", icon: "" },
+      { text: "Love stable routines, resist change", dosha: "kapha", icon: "" }
     ]
   }
 ];
