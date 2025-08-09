@@ -12,8 +12,7 @@ import { loadStripe } from "@stripe/stripe-js";
 import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import { useCurrency } from "@/hooks/useCurrency";
-import { CurrencySelector, CurrencyNote } from "@/components/CurrencySelector";
+
 
 // Check if Stripe public key is available
 const stripePublicKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY;
@@ -39,12 +38,12 @@ interface PricingPlan {
   savings?: number;
 }
 
-// Pricing plans
+// Pricing plans - INR pricing
 const pricingPlans: PricingPlan[] = [
   {
     id: "monthly",
     name: "Monthly",
-    price: 25,
+    price: 2079, // ~$25 USD in INR
     interval: "month",
     features: [
       "Full access to all healing rituals",
@@ -58,18 +57,18 @@ const pricingPlans: PricingPlan[] = [
   {
     id: "yearly",
     name: "Yearly",
-    price: 120,
+    price: 9975, // ~$120 USD in INR
     interval: "year",
     features: [
       "All Monthly plan features",
-      "Save $180 compared to monthly",
+      "Save ₹14,973 compared to monthly",
       "Priority access to new features",
       "Personal healing path consultation",
       "VIP access to premium workshops",
       "Extended support for your journey"
     ],
     popular: true,
-    savings: 180
+    savings: 14973 // Monthly * 12 - Yearly price
   }
 ];
 
@@ -148,7 +147,8 @@ const testimonials = [
 
 // Payment Components
 const CheckoutForm = ({ plan }: { plan: PricingPlan }) => {
-  const { formatPrice } = useCurrency();
+  // Format price in INR
+  const formatPrice = (price: number) => `₹${price.toLocaleString('en-IN')}`;
   const stripe = useStripe();
   const elements = useElements();
   const { toast } = useToast();
@@ -403,7 +403,8 @@ export default function Membership() {
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const [trialInfo, setTrialInfo] = useState<{ daysLeft: number; isTrialEnded: boolean } | null>(null);
-  const { formatPrice, selectedCurrency, convertPrice } = useCurrency();
+  // Format price in INR
+  const formatPrice = (price: number) => `₹${price.toLocaleString('en-IN')}`;
   
   // Calculate trial period information when user data is available (30-day trial)
   useEffect(() => {
@@ -576,10 +577,7 @@ export default function Membership() {
                   Join our supportive community and unlock your true potential
                 </p>
                 
-                {/* Currency Selector */}
-                <div className="flex justify-center mt-6">
-                  <CurrencySelector />
-                </div>
+
               </div>
               
               {/* Mindvalley-style pricing card */}
@@ -645,7 +643,7 @@ export default function Membership() {
                         <TabsTrigger value="year" className="rounded-md data-[state=active]:bg-white data-[state=active]:shadow-sm">
                           <div className="flex flex-col items-center">
                             <span>Yearly</span>
-                            {billingInterval === "year" && <span className="text-xs text-green-600 font-medium">Save {formatPrice(180)}/year</span>}
+                            {billingInterval === "year" && <span className="text-xs text-green-600 font-medium">Save ₹14,973/year</span>}
                           </div>
                         </TabsTrigger>
                       </TabsList>
@@ -694,7 +692,9 @@ export default function Membership() {
                           Join Scattered Lights Membership
                         </Button>
                         
-                        <CurrencyNote />
+                        <div className="text-xs text-gray-500 mt-2 flex items-center gap-1">
+                          <span>All prices in Indian Rupees (₹). Billing processed in USD equivalent.</span>
+                        </div>
                         
                         <div className="mt-4 flex justify-center space-x-3">
                           <svg className="h-8" viewBox="0 0 40 25" fill="none" xmlns="http://www.w3.org/2000/svg">

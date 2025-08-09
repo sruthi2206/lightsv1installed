@@ -36,10 +36,10 @@ Scattered Lights is a full-stack web application focused on emotional healing, c
 ✓ **Quiz Result Display System**: Replaced healing practice card with dynamic quiz result cards showing actual results or prompts to take assessments
 ✓ **Real-time Quiz Results**: Implemented localStorage-based system to display live quiz results with color-coded badges and progress indicators
 ✓ **Smart Result Detection**: Created useQuizResults hook for automatic quiz completion detection and result updating across sessions
-✓ **Currency Conversion System**: Added comprehensive multi-currency support with real-time exchange rates for pricing display
-✓ **Currency Selector Component**: Created intuitive currency selector with 10+ currencies (USD, INR, EUR, GBP, CAD, AUD, JPY, CNY, SGD, MXN)
-✓ **Dynamic Pricing Display**: Updated membership pricing from fixed $120 to dynamic currency conversion with proper formatting
-✓ **Real-time Exchange Rates**: Integrated exchangerate-api.com for live currency conversion with fallback rates
+✓ **INR Pricing Implementation**: Updated membership pricing to display only in Indian Rupees (₹)
+✓ **Fixed INR Rates**: Monthly plan ₹2,079 (~$25 USD), Yearly plan ₹9,975 (~$120 USD)
+✓ **Localized Formatting**: Implemented proper Indian number formatting with commas for rupee amounts
+✓ **Billing Transparency**: Added clear note that prices shown in INR but billing processed in USD equivalent
 ❌ Email service configured with user's SMTP server (email.storyweb.in:587) - connection timeout from Replit infrastructure
 📝 SMTP Issue: Server responds normally but authentication times out - likely IP restrictions or firewall blocking Replit
 
