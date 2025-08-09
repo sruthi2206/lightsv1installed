@@ -24,6 +24,10 @@ Scattered Lights is a full-stack web application focused on emotional healing, c
 ✓ **Comprehensive Reports**: Type 2 includes detailed PDF reports for each archetype with transformation guidance
 ✓ **Runtime Errors Fixed**: Resolved TypeScript errors and lazy loading issues preventing access to Type 2 quiz
 ✓ **PDF Generation Fixed**: Corrected jsPDF import issues for Type 2 archetype report generation
+✓ **Enhanced Quiz Accuracy**: Expanded Type 2 quiz from 15 to 20 comprehensive questions with weighted scoring
+✓ **Multi-Archetype Results**: Implemented sophisticated scoring system showing primary + secondary archetypes when scores are close
+✓ **Advanced Results Display**: Created detailed profile breakdown showing percentage scores for top 3 archetypes
+✓ **Comprehensive Reports**: Results now include both primary and secondary archetype insights when applicable
 ❌ Email service configured with user's SMTP server (email.storyweb.in:587) - connection timeout from Replit infrastructure
 📝 SMTP Issue: Server responds normally but authentication times out - likely IP restrictions or firewall blocking Replit
 

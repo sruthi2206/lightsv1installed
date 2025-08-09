@@ -367,13 +367,68 @@ const questions = [
       { text: "Use it to expand my business and build my empire", archetype: "ruler", weight: 3 },
       { text: "Finally feel like I could relax about money for once", archetype: "innocent", weight: 2 }
     ]
+  },
+  {
+    id: 16,
+    question: "How do you typically make major financial decisions?",
+    options: [
+      { text: "I meditate on it and trust my intuitive guidance", archetype: "magician", weight: 3 },
+      { text: "I research extensively and choose the safest option", archetype: "saver", weight: 3 },
+      { text: "I consider how it will impact my family first", archetype: "nurturer", weight: 2 },
+      { text: "I make bold decisions quickly and adjust as needed", archetype: "ruler", weight: 2 },
+      { text: "I struggle with analysis paralysis and often delay", archetype: "victim", weight: 3 }
+    ]
+  },
+  {
+    id: 17,
+    question: "What's your relationship with debt?",
+    options: [
+      { text: "I use debt strategically to leverage opportunities", archetype: "magician", weight: 2 },
+      { text: "I avoid debt at all costs - it makes me anxious", archetype: "saver", weight: 3 },
+      { text: "I've taken on debt to help family members", archetype: "nurturer", weight: 3 },
+      { text: "I see debt as a tool to build my financial empire", archetype: "ruler", weight: 3 },
+      { text: "Debt feels like a trap I can never escape", archetype: "victim", weight: 3 }
+    ]
+  },
+  {
+    id: 18,
+    question: "How do you feel about discussing money with others?",
+    options: [
+      { text: "I love sharing abundance mindset and manifestation stories", archetype: "magician", weight: 2 },
+      { text: "I'm private about money - it's too personal to discuss", archetype: "saver", weight: 2 },
+      { text: "I'm comfortable when helping others with their money", archetype: "nurturer", weight: 3 },
+      { text: "I enjoy networking and talking business and investments", archetype: "ruler", weight: 3 },
+      { text: "I feel ashamed and avoid money conversations", archetype: "victim", weight: 3 }
+    ]
+  },
+  {
+    id: 19,
+    question: "What drives your financial goals most?",
+    options: [
+      { text: "Creating a life aligned with my spiritual values", archetype: "magician", weight: 2 },
+      { text: "Ensuring I never have to worry about survival", archetype: "saver", weight: 3 },
+      { text: "Being able to provide for those I love", archetype: "nurturer", weight: 3 },
+      { text: "Building legacy wealth and leaving a mark", archetype: "ruler", weight: 3 },
+      { text: "Using my talents to create meaningful change", archetype: "creator", weight: 3 }
+    ]
+  },
+  {
+    id: 20,
+    question: "How do you respond to financial criticism or advice?",
+    options: [
+      { text: "I listen but trust my inner knowing over others' opinions", archetype: "magician", weight: 2 },
+      { text: "I appreciate any advice that helps me be more secure", archetype: "saver", weight: 2 },
+      { text: "I'm open to advice if it helps me serve others better", archetype: "nurturer", weight: 2 },
+      { text: "I consider advice but make my own bold decisions", archetype: "ruler", weight: 2 },
+      { text: "I feel defensive because it confirms my financial failures", archetype: "victim", weight: 3 }
+    ]
   }
 ];
 
 export default function MoneyArchetypeQuizType2() {
   const [currentStep, setCurrentStep] = useState(0);
   const [scores, setScores] = useState<Record<string, number>>({});
-  const [dominantArchetype, setDominantArchetype] = useState<string>('');
+  const [topArchetypes, setTopArchetypes] = useState<Array<{archetype: string, score: number, percentage: number}>>([]);
   const [showEmailForm, setShowEmailForm] = useState(false);
   const [email, setEmail] = useState('');
 
@@ -393,30 +448,34 @@ export default function MoneyArchetypeQuizType2() {
     if (currentStep < questions.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
-      // Calculate dominant archetype
-      let maxScore = 0;
-      let dominant = '';
-      for (const [archetype, score] of Object.entries(newScores)) {
-        if (score > maxScore) {
-          maxScore = score;
-          dominant = archetype;
-        }
-      }
-      setDominantArchetype(dominant);
+      // Calculate all archetype scores and percentages
+      const totalScore = Object.values(newScores).reduce((sum, score) => sum + score, 0);
+      const archetypeResults = Object.entries(newScores)
+        .map(([archetype, score]) => ({
+          archetype,
+          score,
+          percentage: Math.round((score / totalScore) * 100)
+        }))
+        .sort((a, b) => b.score - a.score);
+      
+      setTopArchetypes(archetypeResults);
     }
   };
 
   const resetQuiz = () => {
     setCurrentStep(0);
     setScores({});
-    setDominantArchetype('');
+    setTopArchetypes([]);
     setShowEmailForm(false);
     setEmail('');
   };
 
   // Show results
-  if (dominantArchetype) {
-    const archetypeData = archetypes[dominantArchetype as keyof typeof archetypes];
+  if (topArchetypes.length > 0) {
+    const primaryArchetype = topArchetypes[0];
+    const secondaryArchetype = topArchetypes.length > 1 && topArchetypes[1].percentage >= 20 ? topArchetypes[1] : null;
+    const primaryArchetypeData = archetypes[primaryArchetype.archetype as keyof typeof archetypes];
+    const secondaryArchetypeData = secondaryArchetype ? archetypes[secondaryArchetype.archetype as keyof typeof archetypes] : null;
     
     return (
       <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-green-50 p-4">
@@ -427,41 +486,95 @@ export default function MoneyArchetypeQuizType2() {
               Back to Quizzes
             </Link>
             <h1 className="text-4xl font-bold bg-gradient-to-r from-[#483D8B] to-[#4CAF50] bg-clip-text text-transparent mb-2">
-              Your Money Archetype (Type 2)
+              Your Money Archetype Results
             </h1>
+            <p className="text-gray-600 text-lg">Based on 20 comprehensive questions</p>
           </div>
 
           <div className="space-y-8">
-            {/* Main Result Card */}
-            <Card className="overflow-hidden shadow-xl border-0">
-              <CardHeader className="bg-gradient-to-r from-[#483D8B] to-[#4CAF50] text-white text-center py-12">
-                <CardTitle className="text-3xl mb-4">{archetypeData.name}</CardTitle>
-                <p className="text-xl opacity-90 italic">"{archetypeData.tagline}"</p>
+            {/* Score Breakdown */}
+            <Card className="shadow-lg">
+              <CardHeader>
+                <CardTitle className="text-center text-2xl text-[#483D8B]">Your Archetype Profile</CardTitle>
               </CardHeader>
-              <CardContent className="p-8">
-                <div className="text-center mb-8">
-                  <h3 className="text-2xl font-semibold text-[#483D8B] mb-4">Core Pattern</h3>
-                  <p className="text-lg text-gray-700 italic">"{archetypeData.corePattern}"</p>
-                </div>
-                
-                <div className="prose max-w-none">
-                  <p className="text-gray-700 leading-relaxed text-lg">{archetypeData.description}</p>
+              <CardContent className="p-6">
+                <div className="grid gap-4">
+                  {topArchetypes.slice(0, 3).map((result, index) => {
+                    const archData = archetypes[result.archetype as keyof typeof archetypes];
+                    return (
+                      <div key={result.archetype} className="flex items-center justify-between p-4 bg-gradient-to-r from-purple-50 to-green-50 rounded-lg">
+                        <div className="flex items-center gap-3">
+                          <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold ${
+                            index === 0 ? 'bg-[#483D8B]' : index === 1 ? 'bg-[#4CAF50]' : 'bg-gray-400'
+                          }`}>
+                            {index + 1}
+                          </div>
+                          <div>
+                            <h3 className="font-semibold text-gray-800">{archData.name}</h3>
+                            <p className="text-sm text-gray-600 italic">"{archData.tagline}"</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className={`text-2xl font-bold ${
+                            index === 0 ? 'text-[#483D8B]' : index === 1 ? 'text-[#4CAF50]' : 'text-gray-600'
+                          }`}>
+                            {result.percentage}%
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </CardContent>
             </Card>
 
-            {/* Strengths & Challenges */}
+            {/* Primary Archetype Card */}
+            <Card className="overflow-hidden shadow-xl border-0">
+              <CardHeader className="bg-gradient-to-r from-[#483D8B] to-[#4CAF50] text-white text-center py-12">
+                <CardTitle className="text-3xl mb-4">Primary: {primaryArchetypeData.name}</CardTitle>
+                <p className="text-xl opacity-90 italic">"{primaryArchetypeData.tagline}"</p>
+                <p className="text-lg mt-2">({primaryArchetype.percentage}% of your responses)</p>
+              </CardHeader>
+              <CardContent className="p-8">
+                <div className="text-center mb-8">
+                  <h3 className="text-2xl font-semibold text-[#483D8B] mb-4">Core Pattern</h3>
+                  <p className="text-lg text-gray-700 italic">"{primaryArchetypeData.corePattern}"</p>
+                </div>
+                
+                <div className="prose max-w-none">
+                  <p className="text-gray-700 leading-relaxed text-lg">{primaryArchetypeData.description}</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Secondary Archetype Card (if significant) */}
+            {secondaryArchetype && secondaryArchetypeData && (
+              <Card className="overflow-hidden shadow-xl border-2 border-[#4CAF50]">
+                <CardHeader className="bg-gradient-to-r from-[#4CAF50] to-[#483D8B] text-white text-center py-8">
+                  <CardTitle className="text-2xl mb-2">Secondary: {secondaryArchetypeData.name}</CardTitle>
+                  <p className="text-lg opacity-90 italic">"{secondaryArchetypeData.tagline}"</p>
+                  <p className="text-md mt-2">({secondaryArchetype.percentage}% of your responses)</p>
+                </CardHeader>
+                <CardContent className="p-6">
+                  <div className="prose max-w-none">
+                    <p className="text-gray-700 leading-relaxed">{secondaryArchetypeData.description}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Primary Archetype Strengths & Challenges */}
             <div className="grid md:grid-cols-2 gap-8">
               <Card className="shadow-lg">
                 <CardHeader className="bg-green-50">
                   <CardTitle className="text-green-800 flex items-center gap-2">
                     <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                    Your Strengths
+                    Your Primary Strengths
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="p-6">
                   <ul className="space-y-3">
-                    {archetypeData.strengths.map((strength, index) => (
+                    {primaryArchetypeData.strengths.map((strength, index) => (
                       <li key={index} className="flex items-start gap-3">
                         <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
                         <span className="text-gray-700">{strength}</span>
@@ -475,12 +588,12 @@ export default function MoneyArchetypeQuizType2() {
                 <CardHeader className="bg-amber-50">
                   <CardTitle className="text-amber-800 flex items-center gap-2">
                     <div className="w-3 h-3 bg-amber-500 rounded-full"></div>
-                    Growth Areas
+                    Primary Growth Areas
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="p-6">
                   <ul className="space-y-3">
-                    {archetypeData.challenges.map((challenge, index) => (
+                    {primaryArchetypeData.challenges.map((challenge, index) => (
                       <li key={index} className="flex items-start gap-3">
                         <div className="w-2 h-2 bg-amber-500 rounded-full mt-2 flex-shrink-0"></div>
                         <span className="text-gray-700">{challenge}</span>
@@ -490,6 +603,48 @@ export default function MoneyArchetypeQuizType2() {
                 </CardContent>
               </Card>
             </div>
+
+            {/* Combined Insights for Multi-Archetype Results */}
+            {secondaryArchetype && secondaryArchetypeData && (
+              <Card className="shadow-lg border-2 border-[#4CAF50]">
+                <CardHeader className="bg-gradient-to-r from-green-50 to-purple-50">
+                  <CardTitle className="text-[#4CAF50] text-center text-xl">
+                    Your Unique Blend: {primaryArchetypeData.name} + {secondaryArchetypeData.name}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-6">
+                  <div className="prose max-w-none">
+                    <p className="text-gray-700 leading-relaxed mb-4">
+                      <strong>Your complex archetype profile shows:</strong> You have strong tendencies of both {primaryArchetypeData.name.toLowerCase()} ({primaryArchetype.percentage}%) and {secondaryArchetypeData.name.toLowerCase()} ({secondaryArchetype.percentage}%). This combination creates a unique money personality with both archetypes influencing your financial decisions.
+                    </p>
+                    <div className="grid md:grid-cols-2 gap-6 mt-6">
+                      <div className="p-4 bg-purple-50 rounded-lg">
+                        <h4 className="font-semibold text-[#483D8B] mb-2">Secondary Strengths:</h4>
+                        <ul className="space-y-2 text-sm">
+                          {secondaryArchetypeData.strengths.slice(0, 3).map((strength, index) => (
+                            <li key={index} className="flex items-start gap-2">
+                              <div className="w-1.5 h-1.5 bg-[#4CAF50] rounded-full mt-2 flex-shrink-0"></div>
+                              <span className="text-gray-700">{strength}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="p-4 bg-amber-50 rounded-lg">
+                        <h4 className="font-semibold text-amber-700 mb-2">Secondary Challenges:</h4>
+                        <ul className="space-y-2 text-sm">
+                          {secondaryArchetypeData.challenges.slice(0, 3).map((challenge, index) => (
+                            <li key={index} className="flex items-start gap-2">
+                              <div className="w-1.5 h-1.5 bg-amber-500 rounded-full mt-2 flex-shrink-0"></div>
+                              <span className="text-gray-700">{challenge}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
 
             {/* Action Steps */}
             <Card className="shadow-lg">
@@ -501,7 +656,7 @@ export default function MoneyArchetypeQuizType2() {
               </CardHeader>
               <CardContent className="p-6">
                 <div className="grid md:grid-cols-2 gap-4">
-                  {archetypeData.tips.map((tip, index) => (
+                  {primaryArchetypeData.tips.map((tip, index) => (
                     <div key={index} className="flex items-start gap-3 p-4 bg-blue-50 rounded-lg">
                       <div className="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-semibold">
                         {index + 1}
@@ -510,6 +665,21 @@ export default function MoneyArchetypeQuizType2() {
                     </div>
                   ))}
                 </div>
+                {secondaryArchetype && secondaryArchetypeData && (
+                  <div className="mt-6 p-4 bg-green-50 rounded-lg">
+                    <h4 className="font-semibold text-[#4CAF50] mb-3">Additional Tips from Your Secondary Archetype:</h4>
+                    <div className="grid md:grid-cols-2 gap-3">
+                      {secondaryArchetypeData.tips.slice(0, 2).map((tip, index) => (
+                        <div key={index} className="flex items-start gap-2 text-sm">
+                          <div className="w-4 h-4 bg-[#4CAF50] text-white rounded-full flex items-center justify-center text-xs font-semibold">
+                            +
+                          </div>
+                          <span className="text-gray-700">{tip}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </CardContent>
             </Card>
 
@@ -552,7 +722,11 @@ export default function MoneyArchetypeQuizType2() {
                               'Content-Type': 'application/json',
                             },
                             body: JSON.stringify({
-                              archetype: dominantArchetype,
+                              primaryArchetype: primaryArchetype.archetype,
+                              primaryPercentage: primaryArchetype.percentage,
+                              secondaryArchetype: secondaryArchetype?.archetype || null,
+                              secondaryPercentage: secondaryArchetype?.percentage || null,
+                              allScores: topArchetypes,
                               email: email,
                               name: email.split('@')[0]
                             }),
@@ -561,7 +735,7 @@ export default function MoneyArchetypeQuizType2() {
                           const result = await response.json();
                           
                           if (response.ok) {
-                            alert(`Thank you! Your ${archetypeData.name} money transformation report has been sent to ${email}!`);
+                            alert(`Thank you! Your ${primaryArchetypeData.name}${secondaryArchetype ? ' + ' + secondaryArchetypeData?.name : ''} money transformation report has been sent to ${email}!`);
                             setShowEmailForm(false);
                           } else {
                             alert(result.error || 'Failed to send report. Please try again.');
