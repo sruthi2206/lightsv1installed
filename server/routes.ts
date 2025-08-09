@@ -7,6 +7,7 @@ import path from "path";
 import fs from "fs";
 import { randomUUID } from "crypto";
 import moneyArchetypeRoutes from "./routes/money-archetype.js";
+import moneyArchetypeType2Routes from "./routes/money-archetype-type2.js";
 import multer from "multer";
 import { 
   insertUserSchema, 
@@ -1858,6 +1859,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Money Archetype routes
   app.use(`${apiRouter}/money-archetype`, moneyArchetypeRoutes);
+  app.use(`${apiRouter}/money-archetype-type2`, moneyArchetypeType2Routes);
 
   // Create HTTP server
   const httpServer = createServer(app);

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy } from 'react';
 import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -55,6 +55,7 @@ function Router() {
           <Route path="/about-us" component={AboutUs} />
           <Route path="/ayurvedic-quiz" component={AyurvedicQuiz} />
           <Route path="/money-archetype-quiz" component={MoneyArchetypeQuiz} />
+          <Route path="/money-archetype-quiz-type2" component={lazy(() => import("@/pages/MoneyArchetypeQuizType2"))} />
           
           {/* Admin routes */}
           <Route path="/admin" component={AdminLoginPage} />

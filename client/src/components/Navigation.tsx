@@ -190,7 +190,8 @@ export default function Navigation() {
       dropdownItems: [
         { name: "Chakra Assessment", path: "/chakra-assessment" },
         { name: "Ayurvedic Body Type", path: "/ayurvedic-quiz" },
-        { name: "Money Archetype", path: "/money-archetype-quiz" }
+        { name: "Money Archetype (Type 1)", path: "/money-archetype-quiz" },
+        { name: "Money Archetype (Type 2)", path: "/money-archetype-quiz-type2" }
       ]
     },
     {
