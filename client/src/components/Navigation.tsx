@@ -173,11 +173,11 @@ export default function Navigation() {
       ]
     },
 
-    {
-      name: "Healing Rituals",
-      path: "/healing-rituals",
-      icon: <Sparkles className="h-5 w-5" />
-    },
+    // {
+    //   name: "Healing Rituals",
+    //   path: "/healing-rituals",
+    //   icon: <Sparkles className="h-5 w-5" />
+    // },
     {
       name: "Community",
       path: "/community",
