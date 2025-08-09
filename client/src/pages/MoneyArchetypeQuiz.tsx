@@ -319,7 +319,7 @@ const archetypeInfo = {
 };
 
 export default function MoneyArchetypeQuiz() {
-  const [currentStep, setCurrentStep] = useState(0); // 0 = intro, 1-10 = questions, 11 = results
+  const [currentStep, setCurrentStep] = useState(0); // 0 = intro, 1-21 = questions, 22 = results
   const [answers, setAnswers] = useState<ArchetypeResult>({
     undeserving: 0,
     overgiver: 0,
@@ -341,7 +341,7 @@ export default function MoneyArchetypeQuiz() {
       if (currentStep < questions.length) {
         setCurrentStep(currentStep + 1);
       } else {
-        setCurrentStep(11); // Results page
+        setCurrentStep(22); // Results page
       }
       setSelectedAnswer(null);
     }, 500);
@@ -349,7 +349,7 @@ export default function MoneyArchetypeQuiz() {
 
   const getDominantArchetype = (): keyof ArchetypeResult => {
     let maxScore = 0;
-    let dominantArchetype: keyof ArchetypeResult = 'innocent';
+    let dominantArchetype: keyof ArchetypeResult = 'undeserving';
     
     Object.entries(answers).forEach(([archetype, score]) => {
       if (score > maxScore) {
@@ -377,7 +377,7 @@ export default function MoneyArchetypeQuiz() {
     setShowEmailForm(false);
   };
 
-  const progress = currentStep === 0 ? 0 : currentStep === 11 ? 100 : (currentStep / questions.length) * 100;
+  const progress = currentStep === 0 ? 0 : currentStep === 22 ? 100 : (currentStep / questions.length) * 100;
 
   // Intro Screen
   if (currentStep === 0) {
