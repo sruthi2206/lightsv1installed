@@ -59,6 +59,11 @@ export default function Footer() {
                   Community
                 </Link>
               </li>
+              <li>
+                <Link href="/ayurvedic-quiz" className="hover:text-white transition-colors">
+                  Ayurvedic Quiz
+                </Link>
+              </li>
             </ul>
           </div>
 

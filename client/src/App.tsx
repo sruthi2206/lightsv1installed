@@ -29,6 +29,7 @@ import NotFound from "@/pages/not-found";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import TermsOfService from "@/pages/TermsOfService";
 import AboutUs from "@/pages/AboutUs";
+import AyurvedicQuiz from "@/pages/AyurvedicQuiz";
 import { AuthProvider } from "@/hooks/use-auth";
 import { LanguageProvider } from "@/hooks/use-language";
 import { ProtectedRoute } from "@/lib/protected-route";
@@ -51,6 +52,7 @@ function Router() {
           <Route path="/privacy-policy" component={PrivacyPolicy} />
           <Route path="/terms-of-service" component={TermsOfService} />
           <Route path="/about-us" component={AboutUs} />
+          <Route path="/ayurvedic-quiz" component={AyurvedicQuiz} />
           
           {/* Admin routes */}
           <Route path="/admin" component={AdminLoginPage} />

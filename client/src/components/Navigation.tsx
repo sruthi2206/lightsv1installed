@@ -111,7 +111,7 @@ export default function Navigation() {
       setInTrialPeriod(isInTrial);
       
       // Always show all navigation items - let ProtectedRoute handle membership redirection
-      const allFeatures = ["Dashboard", "Journal", "AI Coaches", "Chakra Assessment", "Healing Rituals", "Community", "Membership"];
+      const allFeatures = ["Dashboard", "Journal", "AI Coaches", "Chakra Assessment", "Healing Rituals", "Community", "Ayurvedic Quiz", "Membership"];
       
       if (user.isAdmin) {
         // Include admin dashboard for admin users
@@ -186,6 +186,11 @@ export default function Navigation() {
       name: "Community",
       path: "/community",
       icon: <Users className="h-5 w-5" />
+    },
+    {
+      name: "Ayurvedic Quiz",
+      path: "/ayurvedic-quiz",
+      icon: <Sparkles className="h-5 w-5" />
     },
     {
       name: "Membership",
