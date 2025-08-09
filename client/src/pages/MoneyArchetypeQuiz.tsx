@@ -11,220 +11,310 @@ interface Question {
   question: string;
   answers: {
     text: string;
-    archetype: 'innocent' | 'victim' | 'warrior' | 'martyr' | 'fool' | 'creator-artist' | 'tyrant' | 'magician';
+    archetype: 'undeserving' | 'overgiver' | 'starving-artist' | 'scarcity-keeper' | 'rebel' | 'avoider' | 'martyr';
   }[];
 }
 
 interface ArchetypeResult {
-  innocent: number;
-  victim: number;
-  warrior: number;
+  undeserving: number;
+  overgiver: number;
+  'starving-artist': number;
+  'scarcity-keeper': number;
+  rebel: number;
+  avoider: number;
   martyr: number;
-  fool: number;
-  'creator-artist': number;
-  tyrant: number;
-  magician: number;
 }
 
 const questions: Question[] = [
   {
     id: 1,
-    question: "When you think about money, what's your first reaction?",
+    question: "How do you feel when someone offers you an unexpected gift or opportunity?",
     answers: [
-      { text: "Money is simple - I just need enough to get by", archetype: "innocent" },
-      { text: "Money is scary and I worry I'll never have enough", archetype: "victim" },
-      { text: "Money is power and I'm determined to make more", archetype: "warrior" },
-      { text: "Money isn't important, I'd rather help others", archetype: "martyr" }
+      { text: "I wonder if I really deserve it.", archetype: "undeserving" },
+      { text: "I feel I need to give something back immediately.", archetype: "overgiver" },
+      { text: "I'm grateful, but I'd rather earn it through my work.", archetype: "starving-artist" }
     ]
   },
   {
     id: 2,
-    question: "How do you typically make financial decisions?",
+    question: "Which best describes your relationship to charging for your work?",
     answers: [
-      { text: "I trust that things will work out", archetype: "innocent" },
-      { text: "I avoid making decisions and often procrastinate", archetype: "victim" },
-      { text: "I research thoroughly and make strategic choices", archetype: "warrior" },
-      { text: "I prioritize what's best for my family/others first", archetype: "martyr" }
+      { text: "I keep prices low so no one feels burdened.", archetype: "overgiver" },
+      { text: "I undercharge because I don't want to seem greedy.", archetype: "starving-artist" },
+      { text: "I price high but feel nervous about asking for payment.", archetype: "undeserving" }
     ]
   },
   {
     id: 3,
-    question: "What's your relationship with spending money?",
+    question: "When you think about the financial system…",
     answers: [
-      { text: "I spend on what I need without much thought", archetype: "innocent" },
-      { text: "I feel guilty or anxious when I spend", archetype: "victim" },
-      { text: "I invest in things that will bring returns", archetype: "warrior" },
-      { text: "I spend on others more than myself", archetype: "martyr" }
+      { text: "I don't trust it and would rather avoid it.", archetype: "rebel" },
+      { text: "It feels rigged, but I still want to find a way in.", archetype: "scarcity-keeper" },
+      { text: "I don't think about it much — it's stressful.", archetype: "avoider" }
     ]
   },
   {
     id: 4,
-    question: "How do you handle financial setbacks?",
+    question: "What's your reaction to having extra money left at the end of the month?",
     answers: [
-      { text: "I believe everything happens for a reason", archetype: "innocent" },
-      { text: "I panic and assume the worst", archetype: "victim" },
-      { text: "I see it as a challenge to overcome", archetype: "warrior" },
-      { text: "I worry about how it affects others", archetype: "martyr" }
+      { text: "Save every bit, you never know what might happen.", archetype: "scarcity-keeper" },
+      { text: "Give to someone who needs it more.", archetype: "martyr" },
+      { text: "Spend it on something I've wanted — I earned it.", archetype: "rebel" }
     ]
   },
   {
     id: 5,
-    question: "What motivates you most about earning money?",
+    question: "How comfortable are you talking about money with loved ones?",
     answers: [
-      { text: "Having enough to live comfortably", archetype: "innocent" },
-      { text: "Feeling secure and protected", archetype: "victim" },
-      { text: "Achieving my goals and dreams", archetype: "warrior" },
-      { text: "Being able to support and give to others", archetype: "martyr" }
+      { text: "I avoid it — it always feels awkward.", archetype: "avoider" },
+      { text: "I'm fine discussing it, but I feel guilty if I have more than others.", archetype: "martyr" },
+      { text: "I get defensive; people judge how I use it.", archetype: "rebel" }
     ]
   },
   {
     id: 6,
-    question: "When making a big purchase, you:",
+    question: "If someone compliments you on your work…",
     answers: [
-      { text: "Buy what feels right in the moment", archetype: "fool" },
-      { text: "Research extensively and compare options", archetype: "warrior" },
-      { text: "Create or customize something unique", archetype: "creator-artist" },
-      { text: "Choose the most prestigious or status option", archetype: "tyrant" }
+      { text: "I downplay it — I'm not that special.", archetype: "undeserving" },
+      { text: "I thank them and give credit to everyone else.", archetype: "overgiver" },
+      { text: "I say thanks but still feel I should have done better.", archetype: "starving-artist" }
     ]
   },
   {
     id: 7,
-    question: "Your ideal way to make money would be:",
+    question: "What's your first reaction when you see a big bill arrive?",
     answers: [
-      { text: "Doing something fun and spontaneous", archetype: "fool" },
-      { text: "Building a systematic business or career", archetype: "warrior" },
-      { text: "Creating art, content, or innovative products", archetype: "creator-artist" },
-      { text: "Leading and directing others", archetype: "tyrant" }
+      { text: "Panic — will I have enough?", archetype: "scarcity-keeper" },
+      { text: "Avoid opening it until later.", archetype: "avoider" },
+      { text: "Feel annoyed that these systems control our lives.", archetype: "rebel" }
     ]
   },
   {
     id: 8,
-    question: "How do you view wealthy people?",
+    question: "Which feels most true for you?",
     answers: [
-      { text: "They're lucky and probably having fun", archetype: "fool" },
-      { text: "They worked hard and deserve their success", archetype: "warrior" },
-      { text: "They found a way to monetize their gifts", archetype: "creator-artist" },
-      { text: "They know how to command respect and power", archetype: "tyrant" }
+      { text: "Having a lot of money while others suffer feels wrong.", archetype: "martyr" },
+      { text: "If I'm truly passionate, money shouldn't be my focus.", archetype: "starving-artist" },
+      { text: "I have to give more than I take to be valued.", archetype: "overgiver" }
     ]
   },
   {
     id: 9,
-    question: "When you have extra money, you typically:",
+    question: "How do you feel about investing in yourself (courses, tools, self-care)?",
     answers: [
-      { text: "Spend it on experiences or something fun", archetype: "fool" },
-      { text: "Invest it strategically for the future", archetype: "warrior" },
-      { text: "Use it to fund a creative project", archetype: "creator-artist" },
-      { text: "Buy something that shows your success", archetype: "tyrant" }
+      { text: "I'm not sure I'm worth the investment.", archetype: "undeserving" },
+      { text: "I worry it's wasteful if others are struggling.", archetype: "martyr" },
+      { text: "I think it's important, but I rarely follow through.", archetype: "avoider" }
     ]
   },
   {
     id: 10,
-    question: "Your approach to money management is:",
+    question: "When you see someone with massive wealth…",
     answers: [
-      { text: "Go with the flow and see what happens", archetype: "fool" },
-      { text: "Create detailed budgets and stick to plans", archetype: "warrior" },
-      { text: "Focus on creative ways to generate income", archetype: "creator-artist" },
-      { text: "Use money as a tool to build influence", archetype: "magician" }
+      { text: "I wonder if they compromised their integrity.", archetype: "rebel" },
+      { text: "I feel it's unfair when so many have so little.", archetype: "martyr" },
+      { text: "I think they must know something I don't.", archetype: "scarcity-keeper" }
+    ]
+  },
+  {
+    id: 11,
+    question: "What best describes your giving style?",
+    answers: [
+      { text: "Give freely without expecting anything in return.", archetype: "overgiver" },
+      { text: "Give cautiously — I need to ensure I have enough.", archetype: "scarcity-keeper" },
+      { text: "Give in ways that align with my values, not just money.", archetype: "rebel" }
+    ]
+  },
+  {
+    id: 12,
+    question: "How do you respond to financial opportunities?",
+    answers: [
+      { text: "Question if I'm ready or worthy of it.", archetype: "undeserving" },
+      { text: "Worry about the risk and keep my savings untouched.", archetype: "scarcity-keeper" },
+      { text: "Take action only if it doesn't feel like 'selling out.'", archetype: "rebel" }
+    ]
+  },
+  {
+    id: 13,
+    question: "What role does guilt play in your financial life?",
+    answers: [
+      { text: "I feel guilty if I keep more than I give.", archetype: "martyr" },
+      { text: "I feel guilty asking for fair pay.", archetype: "starving-artist" },
+      { text: "I feel guilty saying no to someone who needs money.", archetype: "overgiver" }
+    ]
+  },
+  {
+    id: 14,
+    question: "If you had to sum up your money struggles in one word…",
+    answers: [
+      { text: "Worthiness", archetype: "undeserving" },
+      { text: "Burnout", archetype: "overgiver" },
+      { text: "Survival", archetype: "starving-artist" }
+    ]
+  },
+  {
+    id: 15,
+    question: "When managing money tasks (budgeting, bills, tracking)…",
+    answers: [
+      { text: "I procrastinate until it's urgent.", archetype: "avoider" },
+      { text: "I do it but it makes me anxious.", archetype: "scarcity-keeper" },
+      { text: "I find ways to simplify or avoid the whole system.", archetype: "rebel" }
+    ]
+  },
+  {
+    id: 16,
+    question: "What's your hidden money fear?",
+    answers: [
+      { text: "That I'll never truly be good enough to succeed.", archetype: "undeserving" },
+      { text: "That people will only love me for what I give.", archetype: "overgiver" },
+      { text: "That wealth will take me away from my values.", archetype: "rebel" }
+    ]
+  },
+  {
+    id: 17,
+    question: "How do you feel when someone offers to help you financially?",
+    answers: [
+      { text: "Awkward, like I shouldn't accept it.", archetype: "undeserving" },
+      { text: "Relieved but worried about owing them.", archetype: "scarcity-keeper" },
+      { text: "Happy, but I'll repay them immediately.", archetype: "overgiver" }
+    ]
+  },
+  {
+    id: 18,
+    question: "Which phrase feels most like you?",
+    answers: [
+      { text: "Money complicates life.", archetype: "avoider" },
+      { text: "There's never enough.", archetype: "scarcity-keeper" },
+      { text: "If I have more, I must give more.", archetype: "martyr" }
+    ]
+  },
+  {
+    id: 19,
+    question: "What's your spending style?",
+    answers: [
+      { text: "Frugal, even when I can afford more.", archetype: "scarcity-keeper" },
+      { text: "Spend freely on others, not much on myself.", archetype: "overgiver" },
+      { text: "Avoid looking at the numbers at all.", archetype: "avoider" }
+    ]
+  },
+  {
+    id: 20,
+    question: "If you suddenly received $100,000…",
+    answers: [
+      { text: "I'd invest in my creative or passion projects.", archetype: "starving-artist" },
+      { text: "I'd use it to help my family or community.", archetype: "martyr" },
+      { text: "I'd question the strings attached.", archetype: "rebel" }
+    ]
+  },
+  {
+    id: 21,
+    question: "Which statement do you agree with most?",
+    answers: [
+      { text: "I'm more comfortable giving than receiving.", archetype: "overgiver" },
+      { text: "I can live simply — money isn't everything.", archetype: "starving-artist" },
+      { text: "I wish I felt safer with money.", archetype: "undeserving" }
     ]
   }
 ];
 
 const archetypeInfo = {
-  innocent: {
-    name: "The Innocent",
-    tagline: "Money is Simple",
+  undeserving: {
+    name: "The Undeserving",
+    tagline: "Struggles with Worthiness",
     icon: Heart,
     color: "from-pink-400 to-rose-500",
     bgColor: "bg-pink-50",
     textColor: "text-pink-700",
-    description: "You have a pure, uncomplicated relationship with money. You trust that your needs will be met.",
-    strengths: ["Trusting", "Content", "Optimistic", "Low-stress approach", "Grateful"],
-    challenges: ["May lack financial planning", "Can be naive about money risks", "Might not save enough", "Overly trusting"],
-    tips: ["Start with simple budgeting", "Automate savings", "Learn basic investment principles", "Set gentle financial goals"]
+    corePattern: "Deep down, you don't feel worthy of financial success or abundance.",
+    description: "You often question whether you deserve good things and struggle with imposter syndrome around money.",
+    strengths: ["Humble", "Grateful", "Empathetic", "Hard-working", "Authentic"],
+    challenges: ["Self-worth issues", "Undercharging", "Imposter syndrome", "Accepting help", "Setting boundaries"],
+    tips: ["Practice daily affirmations", "Track your wins", "Work on self-worth", "Accept compliments gracefully"],
+    reflection: "What would change if you truly believed you were worthy of abundance?"
   },
-  victim: {
-    name: "The Victim",
-    tagline: "Money is Scary",
-    icon: Shield,
-    color: "from-gray-400 to-slate-500",
-    bgColor: "bg-gray-50",
-    textColor: "text-gray-700",
-    description: "You often feel powerless around money and worry about financial security constantly.",
-    strengths: ["Cautious", "Risk-aware", "Empathetic", "Values security", "Thoughtful"],
-    challenges: ["Financial anxiety", "Analysis paralysis", "Self-limiting beliefs", "Avoidance behavior"],
-    tips: ["Start with small wins", "Build emergency fund", "Challenge limiting beliefs", "Seek financial education"]
-  },
-  warrior: {
-    name: "The Warrior",
-    tagline: "Money is Power",
-    icon: Target,
-    color: "from-red-500 to-orange-600",
-    bgColor: "bg-red-50",
-    textColor: "text-red-700",
-    description: "You're strategic and determined about money. You see financial success as achievable through effort.",
-    strengths: ["Goal-oriented", "Strategic", "Disciplined", "Ambitious", "Results-focused"],
-    challenges: ["May sacrifice relationships", "Workaholic tendencies", "Stress from constant striving", "All-or-nothing mindset"],
-    tips: ["Balance work and life", "Diversify income streams", "Practice patience", "Celebrate small wins"]
-  },
-  martyr: {
-    name: "The Martyr",
-    tagline: "Money Isn't Everything",
+  overgiver: {
+    name: "The Overgiver",
+    tagline: "Gives More Than They Receive",
     icon: Heart,
     color: "from-blue-400 to-indigo-500",
     bgColor: "bg-blue-50",
     textColor: "text-blue-700",
-    description: "You prioritize others' needs over your own financial well-being and often undervalue yourself.",
-    strengths: ["Generous", "Compassionate", "Value-driven", "Others-focused", "Humble"],
-    challenges: ["Undercharges for services", "Neglects own needs", "Guilt around money", "People-pleasing"],
-    tips: ["Value your worth", "Set boundaries", "Practice self-care", "Ask for fair compensation"]
+    corePattern: "You feel compelled to give constantly to feel valued and loved.",
+    description: "Your self-worth is tied to how much you give to others, often at your own expense.",
+    strengths: ["Generous", "Compassionate", "Caring", "Service-oriented", "Loyal"],
+    challenges: ["Burnout", "Resentment", "Poor boundaries", "Neglecting self", "People-pleasing"],
+    tips: ["Set healthy boundaries", "Practice saying no", "Schedule self-care", "Value reciprocity"],
+    reflection: "How might your relationships change if you received as much as you gave?"
   },
-  fool: {
-    name: "The Fool",
-    tagline: "Money is Fun",
-    icon: TrendingUp,
-    color: "from-yellow-400 to-amber-500",
-    bgColor: "bg-yellow-50",
-    textColor: "text-yellow-700",
-    description: "You have a playful, spontaneous approach to money and believe in taking risks for big rewards.",
-    strengths: ["Optimistic", "Risk-taking", "Adaptable", "Creative", "Opportunistic"],
-    challenges: ["Impulsive spending", "Lack of planning", "Inconsistent income", "May ignore consequences"],
-    tips: ["Automate savings first", "Set fun money budget", "Learn from failures", "Balance risk with security"]
-  },
-  'creator-artist': {
-    name: "The Creator/Artist",
-    tagline: "Money Follows Passion",
+  'starving-artist': {
+    name: "The Starving Artist",
+    tagline: "Passion Over Profit",
     icon: Target,
     color: "from-purple-400 to-violet-500",
     bgColor: "bg-purple-50",
     textColor: "text-purple-700",
-    description: "You believe money should come from doing what you love and expressing your creativity.",
-    strengths: ["Creative", "Passionate", "Authentic", "Innovative", "Purpose-driven"],
-    challenges: ["Irregular income", "Undervaluing creative work", "Feast or famine cycles", "Business skills gap"],
-    tips: ["Diversify income streams", "Value your creativity", "Learn business basics", "Build passive income"]
+    corePattern: "You believe pursuing money corrupts your passion and creativity.",
+    description: "You're torn between following your passion and making money, often choosing passion at financial cost.",
+    strengths: ["Creative", "Passionate", "Authentic", "Values-driven", "Artistic"],
+    challenges: ["Financial instability", "Undervaluing work", "Business skills", "Marketing resistance", "Inconsistent income"],
+    tips: ["Value your creative work", "Learn business basics", "Price fairly", "Create multiple income streams"],
+    reflection: "What if abundance actually supported your creative expression?"
   },
-  tyrant: {
-    name: "The Tyrant",
-    tagline: "Money is Status",
-    icon: Crown,
+  'scarcity-keeper': {
+    name: "The Scarcity Keeper",
+    tagline: "Never Enough",
+    icon: Shield,
+    color: "from-gray-400 to-slate-500",
+    bgColor: "bg-gray-50",
+    textColor: "text-gray-700",
+    corePattern: "You live in constant fear that there's not enough money to go around.",
+    description: "You hoard money and resources out of fear, always preparing for the worst-case scenario.",
+    strengths: ["Cautious", "Prepared", "Resourceful", "Security-focused", "Responsible"],
+    challenges: ["Chronic worry", "Hoarding tendency", "Missing opportunities", "Anxiety", "Restrictive spending"],
+    tips: ["Challenge scarcity thoughts", "Practice gratitude", "Take calculated risks", "Build confidence gradually"],
+    reflection: "What opportunities might open up if you trusted in abundance?"
+  },
+  rebel: {
+    name: "The Rebel",
+    tagline: "Against the System",
+    icon: TrendingUp,
+    color: "from-red-500 to-orange-600",
+    bgColor: "bg-red-50",
+    textColor: "text-red-700",
+    corePattern: "You resist traditional financial systems and feel conflicted about wealth.",
+    description: "You want financial freedom but reject conventional paths to wealth due to your values.",
+    strengths: ["Independent", "Values-driven", "Innovative", "Authentic", "Questioning"],
+    challenges: ["Self-sabotage", "Authority issues", "Limited options", "Inconsistent income", "Isolation"],
+    tips: ["Find aligned income sources", "Channel rebellion constructively", "Seek like-minded communities", "Create your own rules"],
+    reflection: "How could you build wealth in a way that honors your values?"
+  },
+  avoider: {
+    name: "The Avoider",
+    tagline: "Money is Complicated",
+    icon: Shield,
+    color: "from-yellow-400 to-amber-500",
+    bgColor: "bg-yellow-50",
+    textColor: "text-yellow-700",
+    corePattern: "You avoid dealing with money because it feels overwhelming or stressful.",
+    description: "You procrastinate on financial tasks and prefer not to think about money at all.",
+    strengths: ["Easy-going", "Present-focused", "Low-maintenance", "Trusting", "Flexible"],
+    challenges: ["Financial chaos", "Missed opportunities", "Procrastination", "Lack of planning", "Money stress"],
+    tips: ["Start with small steps", "Automate finances", "Get support", "Simplify money management"],
+    reflection: "What would feel different if money management was simple and stress-free?"
+  },
+  martyr: {
+    name: "The Martyr",
+    tagline: "Others Before Self",
+    icon: Heart,
     color: "from-emerald-500 to-teal-600",
     bgColor: "bg-emerald-50",
     textColor: "text-emerald-700",
-    description: "You use money as a tool for control and status, seeking financial power and recognition.",
-    strengths: ["Ambitious", "Leadership-oriented", "Results-driven", "Confident", "Influential"],
-    challenges: ["May exploit others", "Obsessed with status", "Relationship issues", "Never enough mentality"],
-    tips: ["Practice generosity", "Build genuine relationships", "Find purpose beyond status", "Use power responsibly"]
-  },
-  magician: {
-    name: "The Magician",
-    tagline: "Money is Energy",
-    icon: DollarSign,
-    color: "from-indigo-500 to-purple-600",
-    bgColor: "bg-indigo-50",
-    textColor: "text-indigo-700",
-    description: "You understand money as energy and have the ability to transform your financial reality.",
-    strengths: ["Visionary", "Transformative", "Intuitive", "Wise", "Balanced"],
-    challenges: ["May be too abstract", "Others don't understand approach", "Can overthink", "Perfectionist tendencies"],
-    tips: ["Trust your intuition", "Take practical action", "Teach others your wisdom", "Stay grounded"]
+    corePattern: "You sacrifice your financial well-being for others and feel guilty about personal wealth.",
+    description: "You believe having money while others struggle is morally wrong and prioritize others' needs over your own.",
+    strengths: ["Selfless", "Compassionate", "Social justice minded", "Generous", "Empathetic"],
+    challenges: ["Financial self-neglect", "Guilt", "Boundary issues", "Resentment", "Burnout"],
+    tips: ["Practice self-compassion", "Set healthy boundaries", "Reframe wealth as service", "Fill your own cup first"],
+    reflection: "How might taking care of your finances actually help you serve others better?"
   }
 };
 
