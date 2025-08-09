@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip } from "recharts";
 import { Calendar, CheckCircle, Info, ExternalLink, Activity, Sparkles, ClipboardList } from "lucide-react";
 import WorkshopVideo from "@/components/WorkshopVideo";
+import { useQuizResults } from "@/hooks/useQuizResults";
 
 interface DashboardOverviewProps {
   chakraProfile?: any;
@@ -24,6 +25,7 @@ export default function DashboardOverview({
   recommendations = []
 }: DashboardOverviewProps) {
   const [, setLocation] = useLocation();
+  const { results: quizResults, isLoading: quizLoading } = useQuizResults();
 
   // Check if profile is just a default one
   const isDefaultProfile = (profile: any) => {
@@ -234,91 +236,163 @@ export default function DashboardOverview({
           </Card>
         </motion.div>
         
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
-          <Card className="shadow-md p-4 bg-white rounded-2xl hover:shadow-lg transition-all">
-            <CardHeader className="pb-2">
-              <CardTitle>Healing Practice</CardTitle>
-              <CardDescription>
-                Today's recommended ritual
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              {recommendations.length > 0 ? (
-                <div>
-                  {(() => {
-                    // Get first incomplete recommendation
-                    const recommendation = recommendations.find(r => !r.completed);
-                    if (!recommendation) {
-                      return (
-                        <div className="text-center py-2">
-                          <div className="mb-2">
-                            <CheckCircle className="h-8 w-8 mx-auto text-green-500" />
-                          </div>
-                          <div className="text-sm text-neutral-500 mb-3">
-                            All practices completed!
-                          </div>
-                          <Link href="/healing-rituals">
-                            <Button 
-                              size="sm" 
-                              className="bg-[#483D8B] hover:bg-opacity-90"   onClick={() => setLocation('/healing-rituals')}
-                              
-                            >
-                              Find More Practices
-                            </Button>
-                          </Link>
-                        </div>
-                      );
-                    }
-                    
-                    const ritual = recommendation.ritual;
-                    
-                    return (
-                      <div>
-                        <h3 className="font-medium text-lg mb-1">{ritual.name}</h3>
-                        <p className="text-sm text-neutral-600 mb-3">{ritual.description}</p>
-                        
-                        <div className="flex flex-wrap gap-2 mb-4">
-                          <Badge variant="outline">
-                            {ritual.type.replace('_', ' ')}
-                          </Badge>
-                          {ritual.targetChakra && (
-                            <Badge variant="outline" className="bg-[#483D8B]/10 text-[#483D8B] border-[#483D8B]/20">
-                              {ritual.targetChakra}
-                            </Badge>
-                          )}
-                        </div>
-                        
-                        <Link href="/healing-rituals">
-                          <Button 
-                            className="w-full bg-[#483D8B] hover:bg-opacity-90" onClick={() => setLocation('/healing-rituals')}
-                          >
-      View Practice Details
-                          </Button>
-                        </Link>
+        {/* Quiz Results Cards */}
+        <div className="grid grid-cols-1 gap-4">
+          {/* Money Archetype Result Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
+            <Card className="shadow-md p-4 bg-white rounded-2xl hover:shadow-lg transition-all cursor-pointer" onClick={() => setLocation('/money-archetype-quiz-type2')}>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 bg-gradient-to-r from-[#483D8B] to-[#4CAF50] rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold">$</span>
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-lg">Money Archetype</h3>
+                    <p className="text-sm text-gray-600">Your financial personality</p>
+                  </div>
+                </div>
+                {quizLoading ? (
+                  <div className="text-center py-2">
+                    <div className="h-4 w-4 rounded-full border-2 border-t-transparent border-[#483D8B] animate-spin mx-auto mb-2"></div>
+                    <p className="text-xs text-gray-500">Loading...</p>
+                  </div>
+                ) : quizResults.moneyArchetype ? (
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium">Primary Type:</span>
+                      <Badge className="bg-[#483D8B] text-white">
+                        {quizResults.moneyArchetype.primary || quizResults.moneyArchetype.archetype}
+                      </Badge>
+                    </div>
+                    {quizResults.moneyArchetype.secondary && (
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium">Secondary:</span>
+                        <Badge variant="outline" className="border-[#4CAF50] text-[#4CAF50]">
+                          {quizResults.moneyArchetype.secondary}
+                        </Badge>
                       </div>
-                    );
-                  })()}
+                    )}
+                    <p className="text-xs text-gray-500 mt-2">Click to retake assessment</p>
+                  </div>
+                ) : (
+                  <div className="text-center py-2">
+                    <p className="text-sm text-gray-600 mb-2">Quiz not yet taken</p>
+                    <p className="text-xs text-gray-500">Take quiz to know your money personality</p>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </motion.div>
+
+          {/* Mindfulness Assessment Result Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+          >
+            <Card className="shadow-md p-4 bg-white rounded-2xl hover:shadow-lg transition-all cursor-pointer" onClick={() => setLocation('/mindfulness-quiz')}>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold">🧘</span>
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-lg">Mindfulness Level</h3>
+                    <p className="text-sm text-gray-600">Present-moment awareness</p>
+                  </div>
                 </div>
-              ) : (
-                <div className="text-center py-2">
-                  <div className="text-sm text-neutral-500 mb-3">No practices added yet</div>
-                  <Link href="/healing-rituals">
-                    <Button 
-                      size="sm" 
-                      className="bg-[#483D8B] hover:bg-opacity-90"
-                    >
-                      Discover Practices
-                    </Button>
-                  </Link>
+                {quizLoading ? (
+                  <div className="text-center py-2">
+                    <div className="h-4 w-4 rounded-full border-2 border-t-transparent border-green-500 animate-spin mx-auto mb-2"></div>
+                    <p className="text-xs text-gray-500">Loading...</p>
+                  </div>
+                ) : quizResults.mindfulness ? (
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium">Level:</span>
+                      <Badge className={
+                        quizResults.mindfulness.level?.includes('Beginning') ? 'bg-red-100 text-red-700' :
+                        quizResults.mindfulness.level?.includes('Developing') ? 'bg-yellow-100 text-yellow-700' :
+                        'bg-green-100 text-green-700'
+                      }>
+                        {quizResults.mindfulness.level?.replace('Mindfulness ', '') || 'Advanced'}
+                      </Badge>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium">Score:</span>
+                      <span className="text-sm font-bold text-blue-600">{quizResults.mindfulness.score}/45</span>
+                    </div>
+                    <p className="text-xs text-gray-500 mt-2">Click to retake assessment</p>
+                  </div>
+                ) : (
+                  <div className="text-center py-2">
+                    <p className="text-sm text-gray-600 mb-2">Quiz not yet taken</p>
+                    <p className="text-xs text-gray-500">Take quiz to assess your mindfulness level</p>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </motion.div>
+
+          {/* Ayurvedic Body Type Result Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+          >
+            <Card className="shadow-md p-4 bg-white rounded-2xl hover:shadow-lg transition-all cursor-pointer" onClick={() => setLocation('/ayurvedic-quiz')}>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold">⚖️</span>
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-lg">Body Type</h3>
+                    <p className="text-sm text-gray-600">Ayurvedic constitution</p>
+                  </div>
                 </div>
-              )}
-            </CardContent>
-          </Card>
-        </motion.div>
+                {quizLoading ? (
+                  <div className="text-center py-2">
+                    <div className="h-4 w-4 rounded-full border-2 border-t-transparent border-orange-500 animate-spin mx-auto mb-2"></div>
+                    <p className="text-xs text-gray-500">Loading...</p>
+                  </div>
+                ) : quizResults.ayurvedic ? (
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium">Primary Dosha:</span>
+                      <Badge className={
+                        (quizResults.ayurvedic.primaryDosha || quizResults.ayurvedic.dosha)?.toLowerCase().includes('vata') ? 'bg-blue-100 text-blue-700' :
+                        (quizResults.ayurvedic.primaryDosha || quizResults.ayurvedic.dosha)?.toLowerCase().includes('pitta') ? 'bg-red-100 text-red-700' :
+                        (quizResults.ayurvedic.primaryDosha || quizResults.ayurvedic.dosha)?.toLowerCase().includes('kapha') ? 'bg-green-100 text-green-700' :
+                        'bg-orange-100 text-orange-700'
+                      }>
+                        {quizResults.ayurvedic.primaryDosha || quizResults.ayurvedic.dosha || 'Mixed'}
+                      </Badge>
+                    </div>
+                    {quizResults.ayurvedic.secondaryDosha && (
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium">Secondary:</span>
+                        <Badge variant="outline" className="border-orange-500 text-orange-600">
+                          {quizResults.ayurvedic.secondaryDosha}
+                        </Badge>
+                      </div>
+                    )}
+                    <p className="text-xs text-gray-500 mt-2">Click to retake assessment</p>
+                  </div>
+                ) : (
+                  <div className="text-center py-2">
+                    <p className="text-sm text-gray-600 mb-2">Quiz not yet taken</p>
+                    <p className="text-xs text-gray-500">Take quiz to discover your body type</p>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
         
        
       </div>
