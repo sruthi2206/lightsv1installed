@@ -321,14 +321,13 @@ const archetypeInfo = {
 export default function MoneyArchetypeQuiz() {
   const [currentStep, setCurrentStep] = useState(0); // 0 = intro, 1-10 = questions, 11 = results
   const [answers, setAnswers] = useState<ArchetypeResult>({
-    innocent: 0,
-    victim: 0,
-    warrior: 0,
-    martyr: 0,
-    fool: 0,
-    'creator-artist': 0,
-    tyrant: 0,
-    magician: 0
+    undeserving: 0,
+    overgiver: 0,
+    'starving-artist': 0,
+    'scarcity-keeper': 0,
+    rebel: 0,
+    avoider: 0,
+    martyr: 0
   });
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [email, setEmail] = useState("");
@@ -365,14 +364,13 @@ export default function MoneyArchetypeQuiz() {
   const resetQuiz = () => {
     setCurrentStep(0);
     setAnswers({
-      innocent: 0,
-      victim: 0,
-      warrior: 0,
-      martyr: 0,
-      fool: 0,
-      'creator-artist': 0,
-      tyrant: 0,
-      magician: 0
+      undeserving: 0,
+      overgiver: 0,
+      'starving-artist': 0,
+      'scarcity-keeper': 0,
+      rebel: 0,
+      avoider: 0,
+      martyr: 0
     });
     setSelectedAnswer(null);
     setEmail("");
@@ -411,68 +409,60 @@ export default function MoneyArchetypeQuiz() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-4 gap-4 mb-12">
+            <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-4 mb-12 max-w-5xl mx-auto">
               <Card className="border-2 border-pink-200 hover:border-pink-400 transition-colors">
                 <CardContent className="p-4 text-center">
                   <Heart className="w-8 h-8 text-pink-500 mx-auto mb-3" />
-                  <h3 className="text-sm font-semibold text-pink-700">Innocent</h3>
-                  <p className="text-xs text-gray-500 mt-1">Simple & trusting</p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-2 border-gray-200 hover:border-gray-400 transition-colors">
-                <CardContent className="p-4 text-center">
-                  <Shield className="w-8 h-8 text-gray-500 mx-auto mb-3" />
-                  <h3 className="text-sm font-semibold text-gray-700">Victim</h3>
-                  <p className="text-xs text-gray-500 mt-1">Fearful & worried</p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-2 border-red-200 hover:border-red-400 transition-colors">
-                <CardContent className="p-4 text-center">
-                  <Target className="w-8 h-8 text-red-500 mx-auto mb-3" />
-                  <h3 className="text-sm font-semibold text-red-700">Warrior</h3>
-                  <p className="text-xs text-gray-500 mt-1">Strategic & driven</p>
+                  <h3 className="text-sm font-semibold text-pink-700">Undeserving</h3>
+                  <p className="text-xs text-gray-500 mt-1">Worthiness struggles</p>
                 </CardContent>
               </Card>
 
               <Card className="border-2 border-blue-200 hover:border-blue-400 transition-colors">
                 <CardContent className="p-4 text-center">
                   <Heart className="w-8 h-8 text-blue-500 mx-auto mb-3" />
-                  <h3 className="text-sm font-semibold text-blue-700">Martyr</h3>
-                  <p className="text-xs text-gray-500 mt-1">Others-focused</p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-2 border-yellow-200 hover:border-yellow-400 transition-colors">
-                <CardContent className="p-4 text-center">
-                  <TrendingUp className="w-8 h-8 text-yellow-500 mx-auto mb-3" />
-                  <h3 className="text-sm font-semibold text-yellow-700">Fool</h3>
-                  <p className="text-xs text-gray-500 mt-1">Playful & risky</p>
+                  <h3 className="text-sm font-semibold text-blue-700">Overgiver</h3>
+                  <p className="text-xs text-gray-500 mt-1">Gives more than receives</p>
                 </CardContent>
               </Card>
 
               <Card className="border-2 border-purple-200 hover:border-purple-400 transition-colors">
                 <CardContent className="p-4 text-center">
                   <Target className="w-8 h-8 text-purple-500 mx-auto mb-3" />
-                  <h3 className="text-sm font-semibold text-purple-700">Creator</h3>
-                  <p className="text-xs text-gray-500 mt-1">Passionate & artistic</p>
+                  <h3 className="text-sm font-semibold text-purple-700">Starving Artist</h3>
+                  <p className="text-xs text-gray-500 mt-1">Passion over profit</p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-gray-200 hover:border-gray-400 transition-colors">
+                <CardContent className="p-4 text-center">
+                  <Shield className="w-8 h-8 text-gray-500 mx-auto mb-3" />
+                  <h3 className="text-sm font-semibold text-gray-700">Scarcity Keeper</h3>
+                  <p className="text-xs text-gray-500 mt-1">Never enough</p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-red-200 hover:border-red-400 transition-colors">
+                <CardContent className="p-4 text-center">
+                  <TrendingUp className="w-8 h-8 text-red-500 mx-auto mb-3" />
+                  <h3 className="text-sm font-semibold text-red-700">Rebel</h3>
+                  <p className="text-xs text-gray-500 mt-1">Against the system</p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-yellow-200 hover:border-yellow-400 transition-colors">
+                <CardContent className="p-4 text-center">
+                  <Shield className="w-8 h-8 text-yellow-500 mx-auto mb-3" />
+                  <h3 className="text-sm font-semibold text-yellow-700">Avoider</h3>
+                  <p className="text-xs text-gray-500 mt-1">Money is complicated</p>
                 </CardContent>
               </Card>
 
               <Card className="border-2 border-emerald-200 hover:border-emerald-400 transition-colors">
                 <CardContent className="p-4 text-center">
-                  <Crown className="w-8 h-8 text-emerald-500 mx-auto mb-3" />
-                  <h3 className="text-sm font-semibold text-emerald-700">Tyrant</h3>
-                  <p className="text-xs text-gray-500 mt-1">Power & status</p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-2 border-indigo-200 hover:border-indigo-400 transition-colors">
-                <CardContent className="p-4 text-center">
-                  <DollarSign className="w-8 h-8 text-indigo-500 mx-auto mb-3" />
-                  <h3 className="text-sm font-semibold text-indigo-700">Magician</h3>
-                  <p className="text-xs text-gray-500 mt-1">Transformative & wise</p>
+                  <Heart className="w-8 h-8 text-emerald-500 mx-auto mb-3" />
+                  <h3 className="text-sm font-semibold text-emerald-700">Martyr</h3>
+                  <p className="text-xs text-gray-500 mt-1">Others before self</p>
                 </CardContent>
               </Card>
             </div>
@@ -589,7 +579,11 @@ export default function MoneyArchetypeQuiz() {
               {archetypeData.tagline}
             </p>
             
-            <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+            <p className="text-lg font-medium text-gray-600 mb-4">
+              {archetypeData.corePattern}
+            </p>
+            
+            <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
               {archetypeData.description}
             </p>
           </motion.div>
@@ -636,6 +630,16 @@ export default function MoneyArchetypeQuiz() {
                   </div>
                 ))}
               </div>
+            </CardContent>
+          </Card>
+
+          {/* Self-Reflection */}
+          <Card className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white mb-8">
+            <CardContent className="p-8">
+              <h3 className="text-2xl font-semibold mb-4 text-center">Self-Reflection</h3>
+              <p className="text-lg leading-relaxed text-center italic">
+                {archetypeData.reflection}
+              </p>
             </CardContent>
           </Card>
 
