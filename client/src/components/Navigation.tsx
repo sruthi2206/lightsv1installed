@@ -186,13 +186,12 @@ export default function Navigation() {
       name: "Community",
       path: "/community",
       icon: <Users className="h-5 w-5" />
+    },
+    {
+      name: "Membership",
+      path: "/membership",
+      icon: <CreditCard className="h-5 w-5" />
     }
-    // ,
-    // {
-    //   name: "Membership",
-    //   path: "/membership",
-    //   icon: <CreditCard className="h-5 w-5" />
-    // }
   ];
 
   return (
