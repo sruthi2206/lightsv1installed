@@ -12,6 +12,8 @@ import { loadStripe } from "@stripe/stripe-js";
 import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { useCurrency } from "@/hooks/useCurrency";
+import { CurrencySelector, CurrencyNote } from "@/components/CurrencySelector";
 
 // Check if Stripe public key is available
 const stripePublicKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY;
@@ -146,6 +148,7 @@ const testimonials = [
 
 // Payment Components
 const CheckoutForm = ({ plan }: { plan: PricingPlan }) => {
+  const { formatPrice } = useCurrency();
   const stripe = useStripe();
   const elements = useElements();
   const { toast } = useToast();
@@ -208,10 +211,10 @@ const CheckoutForm = ({ plan }: { plan: PricingPlan }) => {
         </div>
         <div className="flex justify-between mb-4">
           <span>Total</span>
-          <span className="font-medium">${plan.price}.00</span>
+          <span className="font-medium">{formatPrice(plan.price)}</span>
         </div>
         <div className="text-xs text-neutral-500">
-          You'll be charged ${plan.price}.00 {plan.interval === "month" ? "every month" : "annually"}. You can cancel anytime.
+          You'll be charged {formatPrice(plan.price)} {plan.interval === "month" ? "every month" : "annually"}. You can cancel anytime.
         </div>
       </div>
       
@@ -220,7 +223,7 @@ const CheckoutForm = ({ plan }: { plan: PricingPlan }) => {
         className="w-full bg-[#483D8B] hover:bg-opacity-90"
         disabled={!stripe || !elements || isProcessing}
       >
-        {isProcessing ? "Processing..." : `Subscribe - $${plan.price}/${plan.interval === "month" ? "mo" : "year"}`}
+        {isProcessing ? "Processing..." : `Subscribe - ${formatPrice(plan.price)}/${plan.interval === "month" ? "mo" : "year"}`}
       </Button>
     </form>
   );
@@ -400,6 +403,7 @@ export default function Membership() {
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const [trialInfo, setTrialInfo] = useState<{ daysLeft: number; isTrialEnded: boolean } | null>(null);
+  const { formatPrice, selectedCurrency, convertPrice } = useCurrency();
   
   // Calculate trial period information when user data is available (30-day trial)
   useEffect(() => {
@@ -485,7 +489,7 @@ export default function Membership() {
                 <CardHeader>
                   <CardTitle>Complete Your Purchase</CardTitle>
                   <CardDescription>
-                    You're subscribing to the {selectedPlan.name} plan at ${selectedPlan.price}/{selectedPlan.interval}
+                    You're subscribing to the {selectedPlan.name} plan at {formatPrice(selectedPlan.price)}/{selectedPlan.interval}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -571,6 +575,11 @@ export default function Membership() {
                 <p className="text-neutral-600 max-w-2xl mx-auto">
                   Join our supportive community and unlock your true potential
                 </p>
+                
+                {/* Currency Selector */}
+                <div className="flex justify-center mt-6">
+                  <CurrencySelector />
+                </div>
               </div>
               
               {/* Mindvalley-style pricing card */}
@@ -636,7 +645,7 @@ export default function Membership() {
                         <TabsTrigger value="year" className="rounded-md data-[state=active]:bg-white data-[state=active]:shadow-sm">
                           <div className="flex flex-col items-center">
                             <span>Yearly</span>
-                            {billingInterval === "year" && <span className="text-xs text-green-600 font-medium">Save $180/year</span>}
+                            {billingInterval === "year" && <span className="text-xs text-green-600 font-medium">Save {formatPrice(180)}/year</span>}
                           </div>
                         </TabsTrigger>
                       </TabsList>
@@ -660,12 +669,12 @@ export default function Membership() {
                           {/* Savings callout - only for yearly plan */}
                           {plan.interval === "year" && plan.savings && (
                             <div className="mb-4 bg-green-50 py-1.5 px-3 rounded-lg inline-block">
-                              <span className="text-green-600 font-medium text-sm">Save ${plan.savings}/year</span>
+                              <span className="text-green-600 font-medium text-sm">Save {formatPrice(plan.savings)}/year</span>
                             </div>
                           )}
                           
                           <div className="text-5xl font-bold flex justify-center items-baseline">
-                            <span className="text-2xl mr-1">$</span>{plan.price}
+                            <span className="text-3xl">{formatPrice(plan.price)}</span>
                             <span className="text-gray-500 text-lg font-normal ml-1">/{plan.interval}</span>
                           </div>
                           {plan.interval === "year" && (
@@ -684,6 +693,8 @@ export default function Membership() {
                         >
                           Join Scattered Lights Membership
                         </Button>
+                        
+                        <CurrencyNote />
                         
                         <div className="mt-4 flex justify-center space-x-3">
                           <svg className="h-8" viewBox="0 0 40 25" fill="none" xmlns="http://www.w3.org/2000/svg">
