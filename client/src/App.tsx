@@ -31,6 +31,7 @@ import TermsOfService from "@/pages/TermsOfService";
 import AboutUs from "@/pages/AboutUs";
 import AyurvedicQuiz from "@/pages/AyurvedicQuiz";
 import MoneyArchetypeQuiz from "@/pages/MoneyArchetypeQuiz";
+import MoneyArchetypeQuizType2 from "@/pages/MoneyArchetypeQuizType2";
 import { AuthProvider } from "@/hooks/use-auth";
 import { LanguageProvider } from "@/hooks/use-language";
 import { ProtectedRoute } from "@/lib/protected-route";
@@ -55,7 +56,7 @@ function Router() {
           <Route path="/about-us" component={AboutUs} />
           <Route path="/ayurvedic-quiz" component={AyurvedicQuiz} />
           <Route path="/money-archetype-quiz" component={MoneyArchetypeQuiz} />
-          <Route path="/money-archetype-quiz-type2" component={lazy(() => import("@/pages/MoneyArchetypeQuizType2"))} />
+          <Route path="/money-archetype-quiz-type2" component={MoneyArchetypeQuizType2} />
           
           {/* Admin routes */}
           <Route path="/admin" component={AdminLoginPage} />

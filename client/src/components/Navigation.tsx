@@ -38,14 +38,14 @@ export default function Navigation() {
     
     // Get unique days with journal entrie
     const journalDays = journalEntries
-      .map(entry => {
+      .map((entry: any) => {
         const date = new Date(entry.createdAt);
         return new Date(date.getFullYear(), date.getMonth(), date.getDate());
       })
-      .filter((date, index, array) => 
-        array.findIndex(d => d.getTime() === date.getTime()) === index
+      .filter((date: any, index: any, array: any) => 
+        array.findIndex((d: any) => d.getTime() === date.getTime()) === index
       )
-      .sort((a, b) => b.getTime() - a.getTime());
+      .sort((a: any, b: any) => b.getTime() - a.getTime());
     
     if (!journalDays.length) return 0;
     
@@ -58,14 +58,14 @@ export default function Navigation() {
     let foundFirst = false;
     
     // Check if there's an entry today
-    if (journalDays.some(day => day.getTime() === currentDate.getTime())) {
+    if (journalDays.some((day: any) => day.getTime() === currentDate.getTime())) {
       streak = 1;
       foundFirst = true;
       checkDate.setDate(checkDate.getDate() - 1);
     } else {
       // If no entry today, check if there's an entry yesterday to start streak
       checkDate.setDate(checkDate.getDate() - 1);
-      if (journalDays.some(day => day.getTime() === checkDate.getTime())) {
+      if (journalDays.some((day: any) => day.getTime() === checkDate.getTime())) {
         streak = 1;
         foundFirst = true;
         checkDate.setDate(checkDate.getDate() - 1);
@@ -74,7 +74,7 @@ export default function Navigation() {
     
     // Continue counting backwards for consecutive days
     if (foundFirst) {
-      while (journalDays.some(day => day.getTime() === checkDate.getTime())) {
+      while (journalDays.some((day: any) => day.getTime() === checkDate.getTime())) {
         streak++;
         checkDate.setDate(checkDate.getDate() - 1);
       }
@@ -93,7 +93,7 @@ export default function Navigation() {
 
   // Check if a day has a journal entry
   const hasEntryForDay = (day: Date) => {
-    return journalEntries.some(entry => 
+    return journalEntries.some((entry: any) => 
       isSameDay(new Date(entry.createdAt), day)
     );
   };
