@@ -695,10 +695,32 @@ export default function MoneyArchetypeQuiz() {
                       data-testid="input-email"
                     />
                     <Button
-                      onClick={() => {
-                        // Handle email submission here
-                        alert(`Thank you! Your ${archetypeData.name} money transformation guide will be sent to ${email}`);
-                        setShowEmailForm(false);
+                      onClick={async () => {
+                        try {
+                          const response = await fetch('/api/money-archetype/send-report', {
+                            method: 'POST',
+                            headers: {
+                              'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                              archetype: dominantArchetype,
+                              email: email,
+                              name: email.split('@')[0] // Simple name extraction from email
+                            }),
+                          });
+
+                          const result = await response.json();
+                          
+                          if (response.ok) {
+                            alert(`Thank you! Your ${archetypeData.name} money transformation report has been sent to ${email}!`);
+                            setShowEmailForm(false);
+                          } else {
+                            alert(result.error || 'Failed to send report. Please try again.');
+                          }
+                        } catch (error) {
+                          console.error('Error sending report:', error);
+                          alert('Failed to send report. Please check your connection and try again.');
+                        }
                       }}
                       className="w-full bg-[#483D8B] hover:bg-[#483D8B]/90"
                       data-testid="button-submit-email"

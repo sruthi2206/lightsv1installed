@@ -6,6 +6,7 @@ import Stripe from "stripe";
 import path from "path";
 import fs from "fs";
 import { randomUUID } from "crypto";
+import moneyArchetypeRoutes from "./routes/money-archetype.js";
 import multer from "multer";
 import { 
   insertUserSchema, 
@@ -1854,6 +1855,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: 'Failed to get token usage', error: (error as Error).message });
     }
   });
+
+  // Money Archetype routes
+  app.use(`${apiRouter}/money-archetype`, moneyArchetypeRoutes);
 
   // Create HTTP server
   const httpServer = createServer(app);
