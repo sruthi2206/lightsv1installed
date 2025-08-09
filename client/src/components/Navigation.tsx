@@ -191,7 +191,8 @@ export default function Navigation() {
         { name: "Chakra Assessment", path: "/chakra-assessment" },
         { name: "Ayurvedic Body Type", path: "/ayurvedic-quiz" },
         { name: "Money Archetype (Type 1)", path: "/money-archetype-quiz" },
-        { name: "Money Archetype (Type 2)", path: "/money-archetype-quiz-type2" }
+        { name: "Money Archetype (Type 2)", path: "/money-archetype-quiz-type2" },
+        { name: "Mindfulness Assessment", path: "/mindfulness-quiz" }
       ]
     },
     {
